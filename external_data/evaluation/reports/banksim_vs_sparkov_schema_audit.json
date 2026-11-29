@@ -1,0 +1,336 @@
+{
+    "purpose": "Raw schema comparison between Sparkov and BankSim for future cross-dataset fraud evaluation.",
+    "sparkov_file_used": "C:\\Users\\m7129\\Desktop\\credit-card-fraud-detection\\external_data\\sparkov\\fraudTrain.csv",
+    "banksim_file_used": "C:\\Users\\m7129\\Desktop\\credit-card-fraud-detection\\external_data\\banksim\\bs140513_032310.csv",
+    "sparkov_columns": [
+        "Unnamed: 0",
+        "trans_date_trans_time",
+        "cc_num",
+        "merchant",
+        "category",
+        "amt",
+        "first",
+        "last",
+        "gender",
+        "street",
+        "city",
+        "state",
+        "zip",
+        "lat",
+        "long",
+        "city_pop",
+        "job",
+        "dob",
+        "trans_num",
+        "unix_time",
+        "merch_lat",
+        "merch_long",
+        "is_fraud"
+    ],
+    "banksim_columns": [
+        "step",
+        "customer",
+        "age",
+        "gender",
+        "zipcodeOri",
+        "merchant",
+        "zipMerchant",
+        "category",
+        "amount",
+        "fraud"
+    ],
+    "exact_column_overlap": [
+        "category",
+        "gender",
+        "merchant"
+    ],
+    "banksim_only_columns": [
+        "age",
+        "amount",
+        "customer",
+        "fraud",
+        "step",
+        "zipMerchant",
+        "zipcodeOri"
+    ],
+    "sparkov_only_columns": [
+        "Unnamed: 0",
+        "amt",
+        "cc_num",
+        "city",
+        "city_pop",
+        "dob",
+        "first",
+        "is_fraud",
+        "job",
+        "last",
+        "lat",
+        "long",
+        "merch_lat",
+        "merch_long",
+        "state",
+        "street",
+        "trans_date_trans_time",
+        "trans_num",
+        "unix_time",
+        "zip"
+    ],
+    "semantic_mapping_hypotheses": {
+        "transaction_amount": {
+            "sparkov": "amt",
+            "banksim": "amount",
+            "reason": "Both appear to represent transaction amount.",
+            "sparkov_present": [
+                "amt"
+            ],
+            "banksim_present": [
+                "amount"
+            ],
+            "both_present": true
+        },
+        "transaction_time": {
+            "sparkov": "trans_date_trans_time / unix_time",
+            "banksim": "step",
+            "reason": "Both represent transaction timing, but units differ.",
+            "sparkov_present": [
+                "trans_date_trans_time",
+                "unix_time"
+            ],
+            "banksim_present": [
+                "step"
+            ],
+            "both_present": true
+        },
+        "customer_identifier": {
+            "sparkov": "cc_num",
+            "banksim": "customer",
+            "reason": "Both identify customers or accounts; granularity needs verification.",
+            "sparkov_present": [
+                "cc_num"
+            ],
+            "banksim_present": [
+                "customer"
+            ],
+            "both_present": true
+        },
+        "merchant_identifier": {
+            "sparkov": "merchant",
+            "banksim": "merchant",
+            "reason": "Both identify merchants; populations and encoding differ.",
+            "sparkov_present": [
+                "merchant"
+            ],
+            "banksim_present": [
+                "merchant"
+            ],
+            "both_present": true
+        },
+        "transaction_category": {
+            "sparkov": "category",
+            "banksim": "category",
+            "reason": "Both classify transaction types; taxonomies may differ.",
+            "sparkov_present": [
+                "category"
+            ],
+            "banksim_present": [
+                "category"
+            ],
+            "both_present": true
+        },
+        "fraud_target": {
+            "sparkov": "is_fraud",
+            "banksim": "fraud",
+            "reason": "Both appear to be binary fraud labels.",
+            "sparkov_present": [
+                "is_fraud"
+            ],
+            "banksim_present": [
+                "fraud"
+            ],
+            "both_present": true
+        },
+        "customer_gender": {
+            "sparkov": "gender",
+            "banksim": "gender",
+            "reason": "Both represent customer gender.",
+            "sparkov_present": [
+                "gender"
+            ],
+            "banksim_present": [
+                "gender"
+            ],
+            "both_present": true
+        },
+        "customer_zipcode": {
+            "sparkov": "zip",
+            "banksim": "zipcodeOri",
+            "reason": "Both represent origin/customer postal codes.",
+            "sparkov_present": [
+                "zip"
+            ],
+            "banksim_present": [
+                "zipcodeOri"
+            ],
+            "both_present": true
+        }
+    },
+    "data_type_comparison": {
+        "category": {
+            "sparkov_dtype": "str",
+            "banksim_dtype": "str"
+        },
+        "gender": {
+            "sparkov_dtype": "str",
+            "banksim_dtype": "str"
+        },
+        "merchant": {
+            "sparkov_dtype": "str",
+            "banksim_dtype": "str"
+        }
+    },
+    "representative_values": {
+        "sparkov.amt": [
+            "4.97",
+            "107.23",
+            "220.11",
+            "45.0",
+            "41.96",
+            "94.63",
+            "44.54",
+            "71.65",
+            "4.27",
+            "198.39"
+        ],
+        "banksim.amount": [
+            "4.55",
+            "39.68",
+            "26.89",
+            "17.25",
+            "35.72",
+            "25.81",
+            "9.1",
+            "21.17",
+            "32.4",
+            "35.4"
+        ],
+        "sparkov.category": [
+            "misc_net",
+            "grocery_pos",
+            "entertainment",
+            "gas_transport",
+            "misc_pos",
+            "grocery_net",
+            "shopping_net",
+            "shopping_pos",
+            "food_dining",
+            "personal_care"
+        ],
+        "banksim.category": [
+            "'es_transportation'",
+            "'es_health'",
+            "'es_otherservices'",
+            "'es_food'",
+            "'es_hotelservices'",
+            "'es_barsandrestaurants'",
+            "'es_tech'",
+            "'es_sportsandtoys'",
+            "'es_wellnessandbeauty'",
+            "'es_hyper'"
+        ],
+        "sparkov.merchant": [
+            "fraud_Rippin, Kub and Mann",
+            "fraud_Heller, Gutmann and Zieme",
+            "fraud_Lind-Buckridge",
+            "fraud_Kutch, Hermiston and Farrell",
+            "fraud_Keeling-Crist",
+            "fraud_Stroman, Hudson and Erdman",
+            "fraud_Rowe-Vandervort",
+            "fraud_Corwin-Collins",
+            "fraud_Herzog Ltd",
+            "fraud_Schoen, Kuphal and Nitzsche"
+        ],
+        "banksim.merchant": [
+            "'M348934600'",
+            "'M1823072687'",
+            "'M50039827'",
+            "'M1888755466'",
+            "'M1053599405'",
+            "'M85975013'",
+            "'M480139044'",
+            "'M692898500'",
+            "'M348875670'",
+            "'M151143676'"
+        ],
+        "sparkov.gender": [
+            "F",
+            "M"
+        ],
+        "banksim.gender": [
+            "'M'",
+            "'F'",
+            "'E'",
+            "'U'"
+        ],
+        "banksim.step": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+        ],
+        "sparkov.unix_time": [
+            "1325376018",
+            "1325376044",
+            "1325376051",
+            "1325376076",
+            "1325376186",
+            "1325376248",
+            "1325376282",
+            "1325376308",
+            "1325376318",
+            "1325376361"
+        ],
+        "sparkov.is_fraud": [
+            "0",
+            "1"
+        ],
+        "banksim.fraud": [
+            "0",
+            "1"
+        ]
+    },
+    "banksim_sample_summary": {
+        "sample_rows": 10000,
+        "columns": [
+            "step",
+            "customer",
+            "age",
+            "gender",
+            "zipcodeOri",
+            "merchant",
+            "zipMerchant",
+            "category",
+            "amount",
+            "fraud"
+        ],
+        "missing_values": {
+            "step": 0,
+            "customer": 0,
+            "age": 0,
+            "gender": 0,
+            "zipcodeOri": 0,
+            "merchant": 0,
+            "zipMerchant": 0,
+            "category": 0,
+            "amount": 0,
+            "fraud": 0
+        },
+        "duplicate_rows_in_sample": 0,
+        "fraud_distribution_sample": {
+            "0": 9838,
+            "1": 162
+        }
+    },
+    "preliminary_verdict": "CONDITIONALLY COMPATIBLE",
+    "warning": "Schema overlap does not prove feature equivalence, preprocessing compatibility, or model generalisation. Semantic and representation validation is still required."
+}

@@ -1,0 +1,5 @@
+stage,legitimate_0,fraud_1
+cleaned_data,283253,473
+training_before_SMOTE,226602,378
+training_after_SMOTE,226602,226602
+test_data,56651,95

@@ -1,0 +1,10 @@
+{
+    "dataset": "pipeline_smoke_test.csv",
+    "transactions": 100,
+    "threshold": 0.85232879,
+    "model": "LightGBM 3% SMOTE",
+    "ground_truth_available": true,
+    "fraud_predictions": 0,
+    "legitimate_predictions": 100,
+    "evaluation_note": "Only one ground-truth class is present. Full binary classification metrics are unavailable."
+}

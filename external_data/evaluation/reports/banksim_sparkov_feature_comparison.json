@@ -1,0 +1,193 @@
+{
+    "banksim": {
+        "file": "bs140513_032310.csv",
+        "rows": 594643,
+        "amount": {
+            "sample_count": 12000,
+            "min": 0.0,
+            "max": 5734.06,
+            "mean": 37.627694999999996,
+            "median": 26.77,
+            "std": 92.65788653994046
+        },
+        "time": {
+            "sample_values": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+            ]
+        },
+        "categories": {
+            "'es_transportation'": 505119,
+            "'es_wellnessandbeauty'": 15086,
+            "'es_food'": 26254,
+            "'es_health'": 16133,
+            "'es_barsandrestaurants'": 6373,
+            "'es_hyper'": 6098,
+            "'es_fashion'": 6454,
+            "'es_sportsandtoys'": 4002,
+            "'es_tech'": 2370,
+            "'es_home'": 1986,
+            "'es_otherservices'": 912,
+            "'es_hotelservices'": 1744,
+            "'es_travel'": 728,
+            "'es_contents'": 885,
+            "'es_leisure'": 499
+        },
+        "fraud_distribution": {
+            "0": 587443,
+            "1": 7200
+        },
+        "unique_merchants_sample": 50,
+        "unique_customers_sample": 4112,
+        "missing_values": {
+            "step": 0,
+            "customer": 0,
+            "age": 0,
+            "gender": 0,
+            "zipcodeOri": 0,
+            "merchant": 0,
+            "zipMerchant": 0,
+            "category": 0,
+            "amount": 0,
+            "fraud": 0
+        }
+    },
+    "sparkov": {
+        "file": "fraudTrain.csv",
+        "rows": 1296675,
+        "amount": {
+            "sample_count": 26000,
+            "min": 1.0,
+            "max": 28948.9,
+            "mean": 72.41334076923076,
+            "median": 47.085,
+            "std": 243.17537852815855
+        },
+        "time": {
+            "sample_values": [
+                "1325376018",
+                "1325376044",
+                "1325376051",
+                "1325376076",
+                "1325376186",
+                "1325376248",
+                "1325376282",
+                "1325376308",
+                "1325376318",
+                "1325376361",
+                "1325376383",
+                "1325376413",
+                "1325376416",
+                "1325376447",
+                "1325376543",
+                "1325376560",
+                "1325376649",
+                "1325376658",
+                "1325376674",
+                "1325376754"
+            ]
+        },
+        "categories": {
+            "gas_transport": 131659,
+            "grocery_pos": 123638,
+            "home": 123115,
+            "shopping_pos": 116672,
+            "kids_pets": 113035,
+            "shopping_net": 97543,
+            "entertainment": 94014,
+            "food_dining": 91461,
+            "personal_care": 90758,
+            "health_fitness": 85879,
+            "misc_pos": 79655,
+            "misc_net": 63287,
+            "grocery_net": 45452,
+            "travel": 40507
+        },
+        "fraud_distribution": {
+            "0": 1289169,
+            "1": 7506
+        },
+        "unique_merchants_sample": 693,
+        "unique_customers_sample": 983,
+        "missing_values": {
+            "Unnamed: 0": 0,
+            "trans_date_trans_time": 0,
+            "cc_num": 0,
+            "merchant": 0,
+            "category": 0,
+            "amt": 0,
+            "first": 0,
+            "last": 0,
+            "gender": 0,
+            "street": 0,
+            "city": 0,
+            "state": 0,
+            "zip": 0,
+            "lat": 0,
+            "long": 0,
+            "city_pop": 0,
+            "job": 0,
+            "dob": 0,
+            "trans_num": 0,
+            "unix_time": 0,
+            "merch_lat": 0,
+            "merch_long": 0,
+            "is_fraud": 0
+        }
+    },
+    "category_comparison": {
+        "shared_categories": [],
+        "banksim_only": [
+            "'es_barsandrestaurants'",
+            "'es_contents'",
+            "'es_fashion'",
+            "'es_food'",
+            "'es_health'",
+            "'es_home'",
+            "'es_hotelservices'",
+            "'es_hyper'",
+            "'es_leisure'",
+            "'es_otherservices'",
+            "'es_sportsandtoys'",
+            "'es_tech'",
+            "'es_transportation'",
+            "'es_travel'",
+            "'es_wellnessandbeauty'"
+        ],
+        "sparkov_only": [
+            "entertainment",
+            "food_dining",
+            "gas_transport",
+            "grocery_net",
+            "grocery_pos",
+            "health_fitness",
+            "home",
+            "kids_pets",
+            "misc_net",
+            "misc_pos",
+            "personal_care",
+            "shopping_net",
+            "shopping_pos",
+            "travel"
+        ]
+    },
+    "important_note": "Amount units, time semantics, and identifier meanings must be verified independently. Similar distributions do not prove equivalent features."
+}
