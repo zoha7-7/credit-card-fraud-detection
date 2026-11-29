@@ -1,0 +1,41 @@
+{
+  "sha256": {
+    "artifacts/pipeline.joblib": "7c21331f3612bf90f7d1325159be9826721aa8e3b0299e2d308fb43a1f50b43f",
+    "artifacts/reload_check.joblib": "7900a444ee4a49925e2460f13b49d274672f535b674b75697b95ac25d19a16f0",
+    "features.py": "749de21ff59dbdbdad6b95f38da344f3d477d51c4a8c4c2fc5750209d7bf41dc",
+    "data.py": "f9c6abb75accf3263131df7c69d71d1a3fd8e3891b18088814c6b2abe8fd5abf",
+    "inference.py": "2581367f8054c37cfde41385209805c5a05f122018b8a295b893593040f67ba7",
+    "metrics.py": "733014316af70a6b99173c9a4aee79afae5ff165090f99bbb753becde0162aeb",
+    "train.py": "56d63b97e4581e9664bc5fdc9151937b4ba1092dfa10a1f3d24b1d02d52edfed",
+    "evaluate_final.py": "267e4d6a0337fadfa81e37b15bbfc25713f81b341f7760379767cf94c40bc7c7",
+    "requirements.txt": "c7898cf6496cb0fd4b172b3c608baaa63abe3f0750a8dd8c29b2371be0cb9dc4"
+  },
+  "threshold": 0.2688305079936981,
+  "columns": [
+    "amount",
+    "hour",
+    "weekday",
+    "month",
+    "distance_km",
+    "city_pop",
+    "category",
+    "merchant",
+    "card_count",
+    "card_mean_amount",
+    "seconds_since_card",
+    "amount_over_prior_mean"
+  ],
+  "family": "xgboost",
+  "cutoff": "2020-03-06 07:16:43",
+  "history_watermark": "2020-06-21 12:13:37",
+  "python": "3.12.14",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "lightgbm": "4.7.0",
+    "xgboost-cpu": "3.4.1",
+    "scipy": "1.17.0",
+    "joblib": "1.5.3"
+  }
+}
