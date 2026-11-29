@@ -1,0 +1,68 @@
+{
+  "seed": 42,
+  "threads": 2,
+  "cutoff": "2020-03-06 07:16:43",
+  "common": {
+    "n_estimators": 200,
+    "learning_rate": 0.1,
+    "n_jobs": 2,
+    "random_state": 42,
+    "tree_method": "hist",
+    "enable_categorical": true,
+    "max_bin": 128,
+    "early_stopping_rounds": 20,
+    "eval_metric": "aucpr"
+  },
+  "candidates": [
+    {
+      "name": "depth5_l2",
+      "max_depth": 5,
+      "min_child_weight": 1,
+      "reg_lambda": 3
+    },
+    {
+      "name": "depth5_child3",
+      "max_depth": 5,
+      "min_child_weight": 3,
+      "reg_lambda": 3
+    },
+    {
+      "name": "depth4_child5",
+      "max_depth": 4,
+      "min_child_weight": 5,
+      "reg_lambda": 5
+    }
+  ],
+  "selection": "Highest F1 among points satisfying precision>=0.90 and recall>=0.80; if no candidate satisfies both, highest unconstrained validation F1. Ties: AP, precision, highest threshold, then configuration order.",
+  "baseline_hashes": {
+    ".gitignore": "0945983cf4cd25f8d4c5711f5fe3f4cb0789f786ae05f30ce04d98eb426b6863",
+    "evaluate_final.py": "267e4d6a0337fadfa81e37b15bbfc25713f81b341f7760379767cf94c40bc7c7",
+    "README.md": "8e12f96ebbe0da573a8f6c10a7517e74fcac31513de18302b49eb90c1c99ad17",
+    "check_history.py": "5595a00933869414bf0444da8856cf9ef55f05003c53233190f84666c7180422",
+    "requirements.txt": "c7898cf6496cb0fd4b172b3c608baaa63abe3f0750a8dd8c29b2371be0cb9dc4",
+    "data.py": "f9c6abb75accf3263131df7c69d71d1a3fd8e3891b18088814c6b2abe8fd5abf",
+    "inference.py": "2581367f8054c37cfde41385209805c5a05f122018b8a295b893593040f67ba7",
+    "metrics.py": "733014316af70a6b99173c9a4aee79afae5ff165090f99bbb753becde0162aeb",
+    "features.py": "749de21ff59dbdbdad6b95f38da344f3d477d51c4a8c4c2fc5750209d7bf41dc",
+    "train.py": "56d63b97e4581e9664bc5fdc9151937b4ba1092dfa10a1f3d24b1d02d52edfed",
+    "sparkov-delivery.zip": "1f2645a3fea81788c02b6e078aec3626ab22d21a7d8d07f021ff9fbbc37ed42a",
+    "reports/development_audit.json": "981bdbaeeeab53a7a7e3b04e62b6f63f07dd2b74558df518b37c3671129689cf",
+    "reports/comparison.json": "c3a3714cf4d9c6f5973e322e6e759881a5761bc6a70e65137887bd0b825a8aff",
+    "reports/final.json": "2b30a0de569cc9a78f5efa097509a177f1316e3c33ab18094ddb94690548112b",
+    "reports/selected.json": "f97eded9d860faa7f04fc9695fb6b6d06ef5ac7fa59904206a87f6dcd2408613",
+    "artifacts/pipeline.joblib": "7c21331f3612bf90f7d1325159be9826721aa8e3b0299e2d308fb43a1f50b43f",
+    "artifacts/reload_check.joblib": "7900a444ee4a49925e2460f13b49d274672f535b674b75697b95ac25d19a16f0",
+    "artifacts/freeze.json": "b0d6bd521374f87285d17ebb83f6e1e8edfea2b067f470818b18f7a7414d5eb5"
+  },
+  "baseline_model_params": {
+    "objective": "binary:logistic",
+    "enable_categorical": true,
+    "learning_rate": 0.1,
+    "max_bin": 128,
+    "max_depth": 6,
+    "n_estimators": 100,
+    "n_jobs": 2,
+    "random_state": 42,
+    "tree_method": "hist"
+  }
+}

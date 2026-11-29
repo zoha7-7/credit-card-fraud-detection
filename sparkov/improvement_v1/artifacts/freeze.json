@@ -1,0 +1,57 @@
+{
+  "sha256": {
+    "improvement_v1/config.json": "e163e53ff53a48722a8a1a6b77dea2da25261fc44383883cd34955867c552746",
+    "improvement_v1/tune.py": "c695e4e613c52ae295f9c2d8a8932cfe8bb7d40070bd92c99361416faf32026c",
+    "improvement_v1/evaluate_final.py": "2a10a000082acb81d4134faedef59c8723596d31ce97808459f99a4be722eff5",
+    "improvement_v1/artifacts/pipeline.joblib": "4d6d215ad2bf6335426726da84d271d7c7faf5bc4c5ebb86267c9b3e52981053",
+    "improvement_v1/reports/validation.json": "ac8eb3c33c21499da976978dd7a791f498a4a6995195609c0c76d5575e0b88f9",
+    "data.py": "f9c6abb75accf3263131df7c69d71d1a3fd8e3891b18088814c6b2abe8fd5abf",
+    "features.py": "749de21ff59dbdbdad6b95f38da344f3d477d51c4a8c4c2fc5750209d7bf41dc",
+    "metrics.py": "733014316af70a6b99173c9a4aee79afae5ff165090f99bbb753becde0162aeb",
+    "requirements.txt": "c7898cf6496cb0fd4b172b3c608baaa63abe3f0750a8dd8c29b2371be0cb9dc4"
+  },
+  "columns": [
+    "amount",
+    "hour",
+    "weekday",
+    "month",
+    "distance_km",
+    "city_pop",
+    "category",
+    "merchant",
+    "card_count",
+    "card_mean_amount",
+    "seconds_since_card",
+    "amount_over_prior_mean"
+  ],
+  "threshold": 0.2984813451766968,
+  "name": "depth5_l2",
+  "history_watermark": "2020-06-21 12:13:37",
+  "partitions": {
+    "training": {
+      "rows": 1037340,
+      "fraud": 5968,
+      "legitimate": 1031372,
+      "prevalence": 0.005753176393467908,
+      "first": "2019-01-01 00:00:18",
+      "last": "2020-03-06 07:15:17"
+    },
+    "validation": {
+      "rows": 259335,
+      "fraud": 1538,
+      "legitimate": 257797,
+      "prevalence": 0.005930553145545337,
+      "first": "2020-03-06 07:16:43",
+      "last": "2020-06-21 12:13:37"
+    }
+  },
+  "python": "3.12.14",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "xgboost-cpu": "3.4.1",
+    "joblib": "1.5.3",
+    "scipy": "1.17.0"
+  }
+}
