@@ -1,0 +1,11 @@
+{
+  "tests_run": 27,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "preservation_hashes_verified": 131,
+  "cases": [],
+  "dataset_usage": "No raw dataset opened; synthetic inputs and frozen feature fixture only.",
+  "frontend_checks": "HTTP retrieval and source wiring checked; browser rendering was not automated."
+}

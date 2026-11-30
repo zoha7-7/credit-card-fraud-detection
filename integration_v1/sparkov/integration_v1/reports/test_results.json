@@ -1,0 +1,16 @@
+{
+  "tests_run": 27,
+  "failures": 0,
+  "errors": 1,
+  "skipped": 0,
+  "successful": false,
+  "preservation_hashes_verified": 131,
+  "cases": [
+    {
+      "test": "test_out_of_order_and_before_frozen_history (__main__.ServiceTests.test_out_of_order_and_before_frozen_history)",
+      "details": "Traceback (most recent call last):\n  File \"/workspace/scratch/38597121cc6e/sparkov-review/sparkov/integration_v1/test_integration.py\", line 119, in test_out_of_order_and_before_frozen_history\n    with self.assertRaises(InputError):self.s.predict(request(rows))\n                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/38597121cc6e/sparkov-review/sparkov/integration_v1/service.py\", line 161, in predict\n    x=make_features(frame,self.bundle[\"maps\"],next_state,True)\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/38597121cc6e/sparkov-review/sparkov/features.py\", line 28, in make_features\n    raise ValueError(\"Batch predates history watermark\")\nValueError: Batch predates history watermark\n"
+    }
+  ],
+  "dataset_usage": "No raw dataset opened; synthetic inputs and frozen feature fixture only.",
+  "frontend_checks": "HTTP retrieval and source wiring checked; browser rendering was not automated."
+}

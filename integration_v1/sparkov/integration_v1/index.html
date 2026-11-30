@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sparkov offline prediction trial</title>
+<style>
+:root{font-family:Inter,system-ui,sans-serif;color:#192d39;background:#f3f5f5}body{max-width:960px;margin:45px auto;padding:0 24px}h1{font-size:30px}textarea{box-sizing:border-box;width:100%;min-height:370px;padding:18px;border:1px solid #9cabaf;border-radius:8px;font:14px/1.5 monospace;background:white}button{padding:12px 22px;background:#205a54;color:white;border:0;border-radius:6px;cursor:pointer;margin:16px 0}button:disabled{opacity:.6}table{border-collapse:collapse;width:100%;background:white}td,th{text-align:left;padding:12px;border-bottom:1px solid #ddd}#error{color:#982f2f}small,p{line-height:1.6}.muted{color:#526870}code{word-break:break-all}
+</style></head>
+<body>
+<h1>Sparkov prediction trial</h1>
+<p>This model was trained on synthetic transactions. Its prediction is not a guarantee of fraud or legitimacy.</p>
+<p class="muted">One shared transaction stream lives in server memory. Submit transactions in time order after 2020-06-21 12:13:37. Keep the same request ID when retrying the same submission. Restarting the server restores the frozen development history.</p>
+<label for="payload">Transaction request (JSON)</label>
+<textarea id="payload" spellcheck="false">{
+  "request_id": "demo-1",
+  "transactions": [{
+    "transaction_id": "demo-transaction-1",
+    "trans_date_trans_time": "2021-01-01 12:00:00",
+    "cc_num": "1234567890123456",
+    "merchant": "fraud_Rippin, Kub and Mann",
+    "category": "misc_net",
+    "amt": 24.50,
+    "city_pop": 10000,
+    "lat": 35.99,
+    "long": -81.0,
+    "merch_lat": 36.0,
+    "merch_long": -81.01
+  }]
+}</textarea>
+<button id="submit" type="button">Predict transactions</button>
+<p id="error" role="alert"></p><p id="status" aria-live="polite"></p>
+<div id="results"></div>
+<p><small>Risk categories follow the fixed alert threshold (0.28203466534614563). Unknown merchants or categories use the model's missing-category handling. These scores have not been independently calibrated.</small></p>
+<script>
+const button=document.getElementById('submit');
+button.addEventListener('click',async()=>{
+const error=document.getElementById('error'),status=document.getElementById('status'),results=document.getElementById('results');
+error.textContent='';results.replaceChildren();status.textContent='Scoring…';button.disabled=true;
+try{
+const payload=JSON.parse(document.getElementById('payload').value);
+const response=await fetch('/api/sparkov/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+const data=await response.json();
+if(!response.ok)throw Error(data.error||'Request failed.');
+const table=document.createElement('table');
+const header=table.insertRow();
+for(const title of ['Transaction','Fraud probability','Classification','Risk category']){const th=document.createElement('th');th.textContent=title;header.append(th);}
+for(const r of data.results){const row=table.insertRow();for(const value of [r.transaction_id,(100*r.fraud_probability).toFixed(2)+'%',r.classification,r.risk_category.replaceAll('_',' ')]){row.insertCell().textContent=value;}}
+results.append(table);
+status.textContent=data.notice+' Unknown categories: '+JSON.stringify(data.unseen_categories);
+}catch(e){status.textContent='';error.textContent=e.message+' If the connection failed, retry the unchanged request with the same request ID.';}
+finally{button.disabled=false;}
+});
+</script>
+</body></html>
